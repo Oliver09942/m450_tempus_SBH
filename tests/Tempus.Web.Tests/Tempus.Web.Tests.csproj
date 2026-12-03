@@ -17,5 +17,9 @@
     <ItemGroup>
         <Using Include="Xunit"/>
     </ItemGroup>
+    
+    <ItemGroup>
+        <ProjectReference Include="../../Tempus.Web/Tempus.Web.csproj"/>
+    </ItemGroup>
 
 </Project>

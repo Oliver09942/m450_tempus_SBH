@@ -140,3 +140,5 @@ app.Lifetime.ApplicationStarted.Register(() =>
 });
 app.Run();
 record Session(int Id, int Version, DateTime Expires);
+
+public partial class Program;
