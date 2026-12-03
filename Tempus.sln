@@ -13,6 +13,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F0363BF8
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tempus.Web.Tests", "tests\Tempus.Web.Tests\Tempus.Web.Tests.csproj", "{3300087B-FFE0-462B-82D4-936E1C060364}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tempus.Web.Tests.E2e", "tests\Tempus.Web.Tests.E2e\Tempus.Web.Tests.E2e.csproj", "{D5479471-EA71-4C1D-8A24-E5147F24869A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -71,6 +73,18 @@ Global
 		{3300087B-FFE0-462B-82D4-936E1C060364}.Release|x64.Build.0 = Release|Any CPU
 		{3300087B-FFE0-462B-82D4-936E1C060364}.Release|x86.ActiveCfg = Release|Any CPU
 		{3300087B-FFE0-462B-82D4-936E1C060364}.Release|x86.Build.0 = Release|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Debug|x64.Build.0 = Debug|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Debug|x86.Build.0 = Debug|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|x64.ActiveCfg = Release|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|x64.Build.0 = Release|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|x86.ActiveCfg = Release|Any CPU
+		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -78,5 +92,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{84E93E7B-1B79-43B6-88A5-680514B25F4E} = {F0363BF8-6402-49FC-928D-B2B6307FCA7E}
 		{3300087B-FFE0-462B-82D4-936E1C060364} = {F0363BF8-6402-49FC-928D-B2B6307FCA7E}
+		{D5479471-EA71-4C1D-8A24-E5147F24869A} = {F0363BF8-6402-49FC-928D-B2B6307FCA7E}
 	EndGlobalSection
 EndGlobal
