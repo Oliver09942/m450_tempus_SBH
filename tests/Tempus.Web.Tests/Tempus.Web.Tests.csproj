@@ -22,4 +22,8 @@
         <ProjectReference Include="../../Tempus.Web/Tempus.Web.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="../../Tempus.Web/Tempus.Web.csproj" />
+    </ItemGroup>
+
 </Project>
