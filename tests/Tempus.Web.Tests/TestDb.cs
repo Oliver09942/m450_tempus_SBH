@@ -62,6 +62,12 @@ internal sealed class TestDb : IDisposable
             new { owner, von, bis, kind, status });
     }
 
+    public void AddTimer(int owner, string day, int from, int project, string note = "")
+    {
+        Connection.Execute("insert into timers values(@owner, @day, @from, @project, @note)",
+            new { owner, day, from, project, note });
+    }
+
     public Person Actor(int id, string name, string login, string role, string start, int opening = 0)
         => new() { Id = id, Name = name, Login = login, Role = role, Start = start, Opening = opening };
 

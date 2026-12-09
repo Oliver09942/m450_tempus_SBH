@@ -1,20 +1,15 @@
-using System.Text.Json;
 using Tempus.Core;
 
 namespace Tempus.Web.Tests;
 
 public class AbrechnungTests
 {
-    static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
-
     static readonly int[] Vollzeit = [480, 480, 480, 480, 480, 0, 0];
 
-    static StateSnapshot Report(Journal journal, int person, string month)
-        => JsonSerializer.Deserialize<StateSnapshot>(
-            JsonSerializer.Serialize(journal.State(person, month), JsonOptions), JsonOptions)!;
+    static TestHelpers.StateSnapshot Report(Journal journal, int person, string month) => TestHelpers.Report(journal, person, month);
 
     static Journal JournalFor(TestDb db, int id, string name, string login, string role, string start, int opening = 0)
-        => new(db.Connection, db.Actor(id, name, login, role, start, opening));
+        => TestHelpers.JournalFor(db, id, name, login, role, start, opening);
 
     [Fact]
     public void DatierterTeilzeitplan_WechseltAmStichtag_UndLiefertExakteSollzeit()
@@ -204,16 +199,5 @@ public class AbrechnungTests
         hrJournal.SaveSlip(person, "2020-06", definitiv with { Definitiv = false, Ansatz = 6500m });
 
         Assert.Equal(6500.00m, hrJournal.ReadSlip(person, "2020-06")!.Betrag.Netto);
-    }
-
-    sealed class StateSnapshot
-    {
-        public Person Person { get; set; } = null!;
-        public Plan[] Plans { get; set; } = [];
-        public Zeit[] Entries { get; set; } = [];
-        public Absenz[] Absences { get; set; } = [];
-        public List<Tageszeile> Days { get; set; } = [];
-        public Summe Summary { get; set; } = null!;
-        public bool Closed { get; set; }
     }
 }
