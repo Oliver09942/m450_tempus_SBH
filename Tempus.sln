@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tempus.Web.Tests", "tests\T
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tempus.Web.Tests.E2e", "tests\Tempus.Web.Tests.E2e\Tempus.Web.Tests.E2e.csproj", "{D5479471-EA71-4C1D-8A24-E5147F24869A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tempus.Web.Tests.Perf", "tests\Tempus.Web.Tests.Perf\Tempus.Web.Tests.Perf.csproj", "{F4355C54-C5DB-4AB1-87C9-114A80290FD6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -85,6 +87,18 @@ Global
 		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|x64.Build.0 = Release|Any CPU
 		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|x86.ActiveCfg = Release|Any CPU
 		{D5479471-EA71-4C1D-8A24-E5147F24869A}.Release|x86.Build.0 = Release|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Debug|x64.Build.0 = Debug|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Debug|x86.Build.0 = Debug|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Release|x64.ActiveCfg = Release|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Release|x64.Build.0 = Release|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Release|x86.ActiveCfg = Release|Any CPU
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -93,5 +107,6 @@ Global
 		{84E93E7B-1B79-43B6-88A5-680514B25F4E} = {F0363BF8-6402-49FC-928D-B2B6307FCA7E}
 		{3300087B-FFE0-462B-82D4-936E1C060364} = {F0363BF8-6402-49FC-928D-B2B6307FCA7E}
 		{D5479471-EA71-4C1D-8A24-E5147F24869A} = {F0363BF8-6402-49FC-928D-B2B6307FCA7E}
+		{F4355C54-C5DB-4AB1-87C9-114A80290FD6} = {F0363BF8-6402-49FC-928D-B2B6307FCA7E}
 	EndGlobalSection
 EndGlobal
