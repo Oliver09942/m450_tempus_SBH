@@ -3,7 +3,7 @@ namespace Tempus.Web.Tests.Perf;
 [Collection("Perf")] // same collection as SingleThreadedTests -> they never run at the same time
 public class MultiThreadedTests
 {
-    [Fact]
+    [PerfFact]
     public async Task Handles_n_Requests_Timely_Multithreaded()
     {
         const int workers = 10;
