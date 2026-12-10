@@ -9,7 +9,7 @@ using System.Net.Http.Json;
 [Collection("Perf")]
 public class SingleThreadedTests
 {
-    [Fact]
+    [PerfFact]
     public async Task Handles_n_Requests_Timely_Same_Client()
     {
         var client = Helpers.GetCapableClient();

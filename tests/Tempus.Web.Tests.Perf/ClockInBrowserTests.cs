@@ -24,7 +24,7 @@ public class ClockInBrowserTests
 
     private sealed record Session(string Login, string Handle);
 
-    [Fact]
+    [PerfFact]
     public void TwentyFive_Isolated_Sessions_Start_Timer_Concurrently()
     {
         var details = TestDetails.Load();
