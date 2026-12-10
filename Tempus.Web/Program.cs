@@ -132,8 +132,9 @@ app.MapPut("/api/hr/slip/{id:int}", (HttpContext c, int id, string month, LohnEi
 app.MapPost("/api/hr/slip/{id:int}/reopen", (HttpContext c, int id, string month) => { J(c).ReopenSlip(id, month); return Done(c); });
 app.Lifetime.ApplicationStarted.Register(() =>
 {
-    var url = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Single(u => u.StartsWith("http://", StringComparison.Ordinal));
-    Console.WriteLine($"Tempus · Lokale Zeiterfassung\n{url}\nDatenordner: {data}\nZum Beenden dieses Fenster schliessen oder Strg+C drücken.");
+    var url = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.SingleOrDefault(u => u.StartsWith("http://", StringComparison.Ordinal));
+    if (url is null) return;
+    Console.WriteLine($"Tempus · Lokale Zeiterfassung\n{url ?? "failed to register host URL"}\nDatenordner: {data}\nZum Beenden dieses Fenster schliessen oder Strg+C drücken.");
     if (share != null) Console.WriteLine($"Gemeinsamer Gerätezugriff: {share.Url.GetLeftPart(UriPartial.Authority)}");
     if (!builder.Configuration.GetValue<bool>("NoBrowser"))
         try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { Console.WriteLine("Bitte die Adresse oben im Browser öffnen."); }
