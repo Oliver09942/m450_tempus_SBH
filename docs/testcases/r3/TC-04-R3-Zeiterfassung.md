@@ -33,7 +33,7 @@ Geprüft wird, ob Mitarbeitende Arbeitszeiten zuverlässig manuell erfassen und 
 | TC-04.2 | Bestehende Arbeitszeit bearbeiten | Bestanden |
 | TC-04.3 | Arbeitszeit über Mitternacht erfassen | Fehlgeschlagen |
 | TC-04.4 | `24:00` als Tagesende verwenden | Bestanden |
-| TC-04.5 | Arbeitszeit mit der Stempeluhr erfassen | Blockiert |
+| TC-04.5 | Arbeitszeit mit der Stempeluhr erfassen | Bestanden |
 | TC-04.6 | Zeiterfassung mobil und über HTTPS verwenden | Bestanden |
 | TC-04.7 | Persistenz nach Neuladen und erneuter Anmeldung prüfen | Bestanden |
 | TC-04.8 | Monatsauswertung mit CSV-Export vergleichen | Bestanden |
@@ -215,33 +215,49 @@ Geprüft wird, ob Mitarbeitende Arbeitszeiten zuverlässig manuell erfassen und 
 
 ### TC-04.5 – Arbeitszeit mit der Stempeluhr erfassen
 
-**Zweck:** Prüfen, ob Ein- und Ausstempeln eine korrekte Arbeitszeitbuchung erzeugen.
+**Zweck:** Prüfen, ob die Stempeluhr eine laufende Arbeitszeiterfassung korrekt startet, während der tatsächlichen Arbeitszeit aktiv bleibt und beim Ausstempeln eine vollständige Arbeitszeitbuchung erstellt.
 
 **Vorbedingungen:**
 - Der Benutzer ist angemeldet.
 - Die Stempeluhr ist in der Anwendung verfügbar.
-- Für dieses Konto läuft noch keine andere offene Test-Stempelung.
+- Für dieses Konto läuft noch keine andere offene Stempelung.
+
+**Testdaten:**
+- Datum der Arbeitsphase: 15.12.2026
+- Einstempelzeit: 19:48
+- Ausstempelzeit: 19:52
+- Erfasste Dauer: 0:04
 
 **Testschritte:**
 1. Die Stempeluhr öffnen.
-2. Über die vorgesehene Funktion einstempeln.
-3. Kontrollieren, ob der Arbeitsbeginn bzw. der laufende Stempelstatus angezeigt wird.
-4. Über die vorgesehene Funktion ausstempeln.
-5. Die erzeugte Arbeitszeitbuchung in der Übersicht kontrollieren.
+2. Zu Beginn der tatsächlichen Arbeitsphase über die vorgesehene Funktion einstempeln.
+3. Kontrollieren, ob die Stempeluhr den laufenden Status bzw. die bereits verstrichene Zeit anzeigt.
+4. Die Stempeluhr während der normalen Arbeit aktiv weiterlaufen lassen. Den laufenden Zustand während dieser Arbeitsphase dokumentieren.
+5. Nach Abschluss der Arbeitsphase über die vorgesehene Funktion ausstempeln.
+6. Die erzeugte Arbeitszeitbuchung in der Zeiterfassung öffnen und Startzeit, Endzeit sowie Dauer kontrollieren.
 
 **Erwartetes Ergebnis:**
-- Das Einstempeln wird registriert und als laufende Arbeitszeit angezeigt.
+- Das Einstempeln startet die Arbeitszeiterfassung.
+- Während der tatsächlichen Arbeitsphase wird der aktive Stempelstatus korrekt angezeigt und die Zeit läuft weiter.
 - Das Ausstempeln beendet die laufende Erfassung.
-- Eine Buchung mit plausibler Start- und Endzeit wird erstellt.
-- Die Buchung bleibt in der Zeiterfassung sichtbar.
+- Eine Buchung mit passender Start- und Endzeit sowie plausibler Dauer wird erstellt.
+- Die Buchung bleibt anschliessend in der Zeiterfassung sichtbar.
 
-**Tatsächliches Ergebnis:** Der Test konnte nicht durchgeführt werden, da in der Anwendung keine Stempeluhr vorhanden war.
+**Tatsächliches Ergebnis:** Das Einstempeln wurde registriert. Während der tatsächlichen Arbeitsphase blieb die Stempeluhr aktiv und zeigte die laufende Arbeitszeiterfassung an. Nach dem Ausstempeln wurde die Erfassung beendet und die daraus entstandene Arbeitszeitbuchung konnte in der Zeiterfassung kontrolliert werden.
 
-**Status:** Blockiert
+**Status:** Bestanden
 
-**Nachweis:** -
+**Nachweise:**
 
-**Bemerkungen:** Die Stempeluhr ist in der bereitgestellten Anwendung nicht verfügbar. Der Testfall kann deshalb nicht ausgeführt werden.
+![Stempeluhr beim Starten der Arbeitszeiterfassung](pictures/tc-04.5/Stempeluhr-einstempeln.png)
+
+![Stempeluhr während der laufenden tatsächlichen Arbeitszeit](pictures/tc-04.5/Stempeluhr-waehrend-laufender-Arbeitszeit.png)
+
+![Stempeluhr beim Beenden der Arbeitszeiterfassung](pictures/tc-04.5/Stempeluhr-ausstempeln.png)
+
+![Erfasste Arbeitszeitbuchung nach dem Ausstempeln](pictures/tc-04.5/Arbeitszeitbuchung-nach-ausstempeln.png)
+
+**Bemerkungen:** Die Stempeluhr konnte während einer tatsächlichen Arbeitsphase verwendet werden. Der laufende Zustand war während der Arbeit sichtbar. Nach dem Ausstempeln war die erfasste Arbeitszeit in der Zeiterfassung vorhanden.
 
 ---
 
@@ -369,9 +385,9 @@ Geprüft wird, ob Mitarbeitende Arbeitszeiten zuverlässig manuell erfassen und 
 | Kennzahl | Ergebnis |
 |---|---:|
 | Anzahl Testfälle | 8 |
-| Bestanden | 6 |
+| Bestanden | 7 |
 | Fehlgeschlagen | 1 |
-| Blockiert | 1 |
+| Blockiert | 0 |
 | Offen | 0 |
 
 ### Festgestellte Abweichungen
@@ -379,11 +395,10 @@ Geprüft wird, ob Mitarbeitende Arbeitszeiten zuverlässig manuell erfassen und 
 | Testfall | Beobachtetes Verhalten | Erwartetes Verhalten | Status |
 |---|---|---|---|
 | TC-04.3 | Die Anwendung lehnt eine Buchung ab, deren Endzeit am Folgetag liegt. Meldung: «Das Ende muss am selben Tag nach dem Beginn liegen.» | Die Arbeitszeit wird über Mitternacht hinweg korrekt auf beide Kalendertage aufgeteilt. | Fehlgeschlagen |
-| TC-04.5 | In der Anwendung ist keine Stempeluhr vorhanden. | Ein- und Ausstempeln erzeugen eine Arbeitszeitbuchung. | Blockiert |
 
 ### Fazit
 
-Von acht Testfällen wurden sechs bestanden. Der Test zur Erfassung einer Arbeitszeit über Mitternacht (TC-04.3) ist fehlgeschlagen, da die Anwendung nur Endzeiten am selben Tag akzeptiert. Der Test zur Stempeluhr (TC-04.5) konnte nicht durchgeführt werden, weil die Funktion in der bereitgestellten Anwendung nicht vorhanden ist. Die übrigen geprüften Funktionen haben wie erwartet funktioniert.
+Von acht Testfällen wurden sieben bestanden. Der Test zur Erfassung einer Arbeitszeit über Mitternacht (TC-04.3) ist fehlgeschlagen, da die Anwendung nur Endzeiten am selben Tag akzeptiert. Die übrigen geprüften Funktionen haben wie erwartet funktioniert.
 
 ---
 
@@ -406,8 +421,6 @@ docs/
             ├── tc-04.7/
             └── tc-04.8/
 ```
-
-**Benennungskonvention:** Dateinamen werden kleingeschrieben und mit Bindestrichen getrennt. Der Testfall ist durch den jeweiligen Unterordner eindeutig zugeordnet. Bilder werden direkt im entsprechenden Testfall-Abschnitt eingebunden.
 
 **Hinweise zu den Nachweisen:**
 - Pro Testfall sollen aussagekräftige Screenshots den ausgeführten Test und das Ergebnis belegen.
